@@ -7,6 +7,7 @@ Esta guía explica cómo convertir esta plantilla en la documentación real de t
 Un vistazo rápido a lo que hay que hacer. Cada punto se detalla en las secciones de abajo.
 
 - [ ] Reemplazar todos los `[PLACEHOLDERS]` (§3). El CI lo verifica con `check-placeholders.sh`.
+- [ ] Formatear los Markdown al terminar de rellenar: `bash .github/scripts/format-markdown.sh` (§3).
 - [ ] Rellenar los `[COMANDO_*]` del `ci.yml` con los comandos reales de tu stack.
 - [ ] Proteger `main` (y `develop`) en GitHub (§2). `CONTRIBUTING.md` da la política por
       hecha, pero GitHub no la aplica hasta que la configures.
@@ -108,6 +109,25 @@ grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='*.yml' --in
 > el `LICENSE` — su línea de copyright (`[AÑO]`, `[AUTOR]`) es el único placeholder
 > con consecuencias legales y el archivo no tiene extensión — y los `.yml` de
 > `.github/`, que GitHub lee de verdad y no son solo documentación.
+
+**No apliques un reemplazo global sobre `.github/scripts/`.** Las pruebas de esa
+carpeta usan placeholders de mentira como datos de prueba; reescribirlos las deja
+sin nada que detectar. Rellena documentación y configuración, no los verificadores.
+
+### Formatea al terminar
+
+Rellenar los placeholders cambia el ancho de las celdas y **desalinea las tablas
+Markdown**. Prettier lo considera un error de formato, así que el job `Formato
+Markdown` del CI falla en la primera corrida del proyecto recién instanciado. En un
+ensayo real de instanciación fueron 13 de 42 archivos.
+
+Se arregla con el formateador que ya viene incluido:
+
+```bash
+bash .github/scripts/format-markdown.sh
+```
+
+Córrelo **después** de rellenar y antes del primer commit.
 
 ### Catálogo de placeholders
 
