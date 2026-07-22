@@ -13,7 +13,7 @@ minimum_pre_commit_version: "3.5.0"
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         # Preserva los saltos "duros" de Markdown (dos espacios al final).
@@ -27,13 +27,15 @@ repos:
         args: [--fix=lf] # alineado con .gitattributes
 
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.18.4
+    rev: v8.30.1
     hooks:
       - id: gitleaks
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v3.4.0
+    rev: v4.4.0
     hooks:
+      # Desde v4 los merge commits se omiten por defecto (usa `--strict` para
+      # volver al comportamiento anterior de rechazarlos).
       - id: conventional-pre-commit
         stages: [commit-msg]
 
