@@ -164,6 +164,21 @@ printf 'hola\n' >"$TMP/links-raiz/docs/guia.md"
 commit_all "$TMP/links-raiz"
 (bash "$CHECK_LINKS" "$TMP/links-raiz" >/dev/null); check "enlace válido solo desde la raíz → falla" 1 $?
 
+# ── Invariante de instanciación ───────────────────────────────────────────────
+# TEMPLATE-USAGE.md se borra al instanciar la plantilla (lo pide su propio
+# checklist). Si un documento que sobrevive lo enlaza, check-links.sh falla en el
+# primer CI del proyecto instanciado — un fallo heredado por cada usuario.
+# Mencionarlo en texto plano está bien; enlazarlo no.
+echo "instanciación:"
+enlaces_a_usage="$(
+  cd "$REPO_ROOT" && git ls-files '*.md' \
+    | grep -v '^TEMPLATE-USAGE\.md$' \
+    | xargs -r grep -l ']([^)]*TEMPLATE-USAGE\.md)' 2>/dev/null || true
+)"
+[ -z "$enlaces_a_usage" ]
+check "ningún doc que sobrevive enlaza a TEMPLATE-USAGE.md" 0 $?
+[ -n "$enlaces_a_usage" ] && printf '     ↳ %s\n' $enlaces_a_usage
+
 # ── Resumen ───────────────────────────────────────────────────────────────────
 echo ""
 echo "Resultado: $pass OK, $fail fallidas."

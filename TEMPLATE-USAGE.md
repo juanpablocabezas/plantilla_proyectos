@@ -8,6 +8,8 @@ Un vistazo rápido a lo que hay que hacer. Cada punto se detalla en las seccione
 
 - [ ] Reemplazar todos los `[PLACEHOLDERS]` (§3). El CI lo verifica con `check-placeholders.sh`.
 - [ ] Rellenar los `[COMANDO_*]` del `ci.yml` con los comandos reales de tu stack.
+- [ ] Proteger `main` (y `develop`) en GitHub (§2). `CONTRIBUTING.md` da la política por
+      hecha, pero GitHub no la aplica hasta que la configures.
 - [ ] Activar los git hooks: `git config core.hooksPath .githooks` (ver `.githooks/README.md`).
 - [ ] Activar la plantilla de commit: `git config commit.template .gitmessage` (ver `CONTRIBUTING.md`).
 - [ ] _(Opcional)_ Instalar `pre-commit`: `pip install pre-commit && pre-commit install && pre-commit install --hook-type commit-msg`.
@@ -32,6 +34,43 @@ cd mi-proyecto
 rm -rf .git
 git init
 ```
+
+### Proteger las ramas en GitHub
+
+Este es el paso que más se olvida, y el único cuya ausencia no avisa: el CI sigue en
+verde mientras la regla no existe.
+
+`CONTRIBUTING.md` afirma que `main` y `develop` no aceptan push directo. Eso es una
+**política, no un mecanismo** — un repo recién creado no protege nada. Los hooks de
+[`.githooks/`](.githooks/README.md) tampoco alcanzan: son opcionales y locales, así
+que solo cubren a quien los activó en su clon.
+
+En **Settings → Branches → Add branch ruleset**, sobre `main` (y `develop` si la usas):
+
+- Requerir un Pull Request antes del merge.
+- Requerir que pasen los checks: `Formato Markdown`, `Enlaces internos`,
+  `Placeholders`, `Pruebas de scripts` y `Gitleaks`.
+- Bloquear los force push.
+
+O desde la terminal con [`gh`](https://cli.github.com/) (requiere permiso de admin):
+
+```bash
+gh api -X PUT "repos/OWNER/REPO/branches/main/protection" --input - <<'JSON'
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": ["Formato Markdown", "Enlaces internos", "Placeholders", "Pruebas de scripts", "Gitleaks"]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": { "required_approving_review_count": 0 },
+  "restrictions": null
+}
+JSON
+```
+
+> `required_approving_review_count: 0` exige el PR pero no una aprobación externa —
+> lo correcto si mantienes el proyecto en solitario, porque GitHub no te deja aprobar
+> tus propios PRs y te bloquearías. Súbelo a `1` en cuanto seas más de uno.
 
 ### Adoptarla en un proyecto existente
 
