@@ -129,6 +129,14 @@ bash .github/scripts/format-markdown.sh
 
 Córrelo **después** de rellenar y antes del primer commit.
 
+> **Requiere Node.js.** El script no instala Prettier: lo invoca con `npx`. Es la
+> única dependencia externa de la plantilla, y es solo para formatear documentación
+> — no ata tu proyecto a Node ni aparece en tu stack. Si trabajas en Python, Go o
+> Ruby, igual necesitas Node instalado para este paso y para el hook equivalente de
+> `.pre-commit-config.yaml`. Sin él, el script aborta con un mensaje claro y sale
+> con código 1; el job `Formato Markdown` del CI no se ve afectado, porque el runner
+> de GitHub ya trae Node.
+
 ### Catálogo de placeholders
 
 | Placeholder                                                                                                            | Significado                                             |
