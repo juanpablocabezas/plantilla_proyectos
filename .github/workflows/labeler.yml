@@ -1,0 +1,25 @@
+# ==============================================================================
+# Auto-etiquetado de PRs — ACTIVO y agnóstico del stack.
+# Aplica etiquetas según los archivos modificados, usando las reglas de
+# `../labeler.yml`. Ajusta esas reglas a la estructura real de tu proyecto.
+#
+# Usa `pull_request_target` (no `pull_request`) para que el etiquetado funcione
+# también en PRs desde forks. Es seguro aquí porque el job NO hace checkout ni
+# ejecuta código del PR: solo lee la lista de archivos y aplica etiquetas.
+# ==============================================================================
+
+name: Etiquetado de PRs
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  etiquetar:
+    name: Aplicar etiquetas
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@v5

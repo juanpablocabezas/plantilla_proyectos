@@ -1,0 +1,24 @@
+# ==============================================================================
+# .gitattributes — normaliza finales de línea entre plataformas.
+# Evita que un checkout/commit en Windows convierta a CRLF y rompa el CI en
+# Linux (los scripts .sh y los git hooks DEBEN estar en LF) o el `prettier --check`.
+# ==============================================================================
+
+# Por defecto: git normaliza a LF en el repo; en el working copy usa el final
+# de línea nativo salvo que se fuerce abajo.
+* text=auto eol=lf
+
+# Scripts y hooks: siempre LF (se ejecutan en Linux/CI).
+*.sh text eol=lf
+.githooks/pre-commit text eol=lf
+.githooks/pre-push text eol=lf
+
+# Binarios frecuentes: sin normalización de finales de línea.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

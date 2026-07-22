@@ -1,0 +1,24 @@
+# ==============================================================================
+# Conventional Commits — plantilla del mensaje de commit.
+# Actívala en este repo:  git config commit.template .gitmessage
+# Guía completa: CONTRIBUTING.md (sección "Commits y Mensajes").
+# ==============================================================================
+
+# Título (máx. 50 caracteres): <tipo>(<ámbito opcional>): <descripción en imperativo>
+# Ejemplos:
+#   feat(auth): agrega login con Google
+#   fix(api): corrige timeout en el endpoint de pagos
+#   docs: actualiza la guía de instalación
+
+
+# Cuerpo (opcional): explica QUÉ y POR QUÉ, no el CÓMO.
+# Máx. 72 caracteres por línea. Deja una línea en blanco antes del cuerpo.
+# - Usa viñetas ("-" o "*", seguidas de un espacio) para enumerar cambios.
+
+
+# Footer (opcional):
+#   Closes #123
+#   BREAKING CHANGE: describe la incompatibilidad y la ruta de migración
+#   Co-authored-by: Nombre Apellido <correo@ejemplo.com>
+
+# Tipos: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert

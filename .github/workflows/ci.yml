@@ -1,0 +1,49 @@
+# ==============================================================================
+# CI — esqueleto NEUTRO respecto del stack, ya ACTIVO.
+# GitHub solo ejecuta workflows dentro de `.github/workflows/` (no en la raíz).
+# Reemplaza los `echo` por tus comandos reales ([COMANDO_LINT], [COMANDO_TEST],
+# [COMANDO_BUILD]) y descomenta el paso de "Configurar entorno" cuando definas
+# tu runtime.
+# ==============================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # - name: Configurar entorno
+      #   run: [COMANDO_SETUP]
+      - name: Lint
+        run: echo "Reemplaza por [COMANDO_LINT]"
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    # services:
+    #   db:
+    #     image: [IMAGEN_BASE_DE_DATOS]
+    #     ports: ["5432:5432"]
+    steps:
+      - uses: actions/checkout@v7
+      # - name: Configurar entorno
+      #   run: [COMANDO_SETUP]
+      - name: Tests
+        run: echo "Reemplaza por [COMANDO_TEST]"
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: echo "Reemplaza por [COMANDO_BUILD]"

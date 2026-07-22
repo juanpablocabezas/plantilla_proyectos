@@ -1,0 +1,62 @@
+# ==============================================================================
+# pre-commit — framework de git hooks (https://pre-commit.com).
+# COMPLEMENTA, no reemplaza, los hooks de `.githooks/` (protección de ramas).
+# Requiere Python. Instala y activa una vez por clon:
+#   pip install pre-commit
+#   pre-commit install                          # hooks de pre-commit
+#   pre-commit install --hook-type commit-msg   # validación del mensaje
+# Ejecuta sobre todo el repo:  pre-commit run --all-files
+# Sube las versiones fijadas:  pre-commit autoupdate
+# ==============================================================================
+
+minimum_pre_commit_version: "3.5.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        # Preserva los saltos "duros" de Markdown (dos espacios al final).
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: mixed-line-ending
+        args: [--fix=lf] # alineado con .gitattributes
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.4.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+
+  # ── Verificaciones propias del repo (mismo gate que el CI de Calidad) ────────
+  - repo: local
+    hooks:
+      - id: prettier-markdown
+        name: Prettier (Markdown)
+        entry: bash .github/scripts/format-markdown.sh
+        language: system
+        files: \.md$
+        pass_filenames: false
+
+      - id: check-links
+        name: Enlaces internos
+        entry: bash .github/scripts/check-links.sh
+        language: system
+        files: \.md$
+        pass_filenames: false
+
+      - id: check-placeholders
+        name: Placeholders
+        entry: bash .github/scripts/check-placeholders.sh
+        language: system
+        files: (\.md$|^\.env\.example$)
+        pass_filenames: false
