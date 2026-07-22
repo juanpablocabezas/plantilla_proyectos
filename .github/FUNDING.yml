@@ -1,8 +1,12 @@
 # Configura los canales de patrocinio que aparecen en tu repositorio.
-# Borra los que no uses. Documentación:
+# Documentación:
 # https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+#
+# Viene TODO comentado a propósito: GitHub lee este archivo de verdad, y un
+# usuario inexistente deja el botón "Sponsor" apuntando a la nada. Descomenta
+# solo los canales que uses y pon tus datos reales — o borra este archivo.
 
-github: [USUARIO_GITHUB]
-# ko_fi: [USUARIO_KOFI]
-# patreon: [USUARIO_PATREON]
-# custom: ["[URL_PERSONALIZADA]"]
+# github: tu-usuario
+# ko_fi: tu-usuario
+# patreon: tu-usuario
+# custom: ["https://ejemplo.com/donar"]

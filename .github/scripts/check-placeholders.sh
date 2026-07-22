@@ -21,8 +21,14 @@ CATALOG="TEMPLATE-USAGE.md"
 
 # Rutas que se saltan en ambos modos:
 #   - esqueletos que conservan placeholders a propósito (plantillas de docs);
-#   - .github/ (sus corchetes son prefijos de títulos de issue como "[BUG] …").
-SKIP='^(\.github/|docs/conventions/_template\.md|docs/decisions/0000-template\.md)'
+#   - plantillas de issue: sus corchetes son prefijos de título ("[BUG] …"),
+#     no placeholders que haya que rellenar;
+#   - CODEOWNERS.example, muestra inerte hasta que se renombra a CODEOWNERS.
+#
+# Antes se saltaba `.github/` entero por los títulos de issue. Era demasiado
+# ancho: dejaba sin revisar FUNDING.yml y ISSUE_TEMPLATE/config.yml, que GitHub
+# sí lee, y los placeholders de ci.yml que el checklist manda rellenar.
+SKIP='^(\.github/ISSUE_TEMPLATE/[^/]+\.md$|\.github/CODEOWNERS\.example$|docs/conventions/_template\.md|docs/decisions/0000-template\.md)'
 
 # Menciones "meta" sobre el propio sistema de placeholders (no son placeholders
 # que haya que rellenar; aparecen en instrucciones de la plantilla).
@@ -39,11 +45,14 @@ extract() {
   perl -CSD -Mutf8 -ne 'while (/\[([A-ZÁÉÍÓÚÑ0-9_\/]{2,})\](?!\()/g) { print "$ARGV:$.: [$1]\n" }' "$1"
 }
 
-# Archivos con placeholders. Además de los `*.md` y el contrato de entorno,
-# se incluye LICENSE: es el único placeholder con consecuencias legales
-# ([AÑO], [AUTOR]) y no tiene extensión, así que ningún glob lo alcanzaba.
+# Archivos con placeholders:
+#   - `*.md` y `.env.example`, el grueso de la plantilla;
+#   - LICENSE: único placeholder con consecuencias legales ([AÑO], [AUTOR]) y
+#     sin extensión, así que ningún glob lo alcanzaba;
+#   - `*.yml` / `*.yaml`: configuración que GitHub lee de verdad (FUNDING.yml,
+#     ISSUE_TEMPLATE/config.yml, workflows/ci.yml).
 files() {
-  git ls-files '*.md' '.env.example' 'LICENSE' | grep -Ev "$SKIP" || true
+  git ls-files '*.md' '.env.example' 'LICENSE' '*.yml' '*.yaml' | grep -Ev "$SKIP" || true
 }
 
 if [ -f "$CATALOG" ]; then
