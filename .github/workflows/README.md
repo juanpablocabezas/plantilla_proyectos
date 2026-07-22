@@ -15,12 +15,6 @@ Funcionan tal cual, sin importar el lenguaje del proyecto — no los borres al i
 - [`labeler.yml`](labeler.yml) — auto-etiquetado de PRs según los archivos
   modificados, usando las reglas de [`../labeler.yml`](../labeler.yml).
 
-## Exclusivo del repo-plantilla
-
-- [`template-parity.yml`](template-parity.yml) — compara la estructura con la variante
-  hermana en el otro idioma. Tiene un guard por nombre de repositorio para no ejecutarse
-  en proyectos instanciados; aun así, bórralo al instanciar la plantilla.
-
 ## Pipeline de CI
 
 - [`ci.yml`](ci.yml) — pipeline de CI neutro (lint → test → build), ya **activo**.

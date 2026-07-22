@@ -11,7 +11,6 @@ Un vistazo rápido a lo que hay que hacer. Cada punto se detalla en las seccione
 - [ ] Activar los git hooks: `git config core.hooksPath .githooks` (ver `.githooks/README.md`).
 - [ ] Activar la plantilla de commit: `git config commit.template .gitmessage` (ver `CONTRIBUTING.md`).
 - [ ] _(Opcional)_ Instalar `pre-commit`: `pip install pre-commit && pre-commit install && pre-commit install --hook-type commit-msg`.
-- [ ] Borrar lo exclusivo del repo-plantilla: `.github/workflows/template-parity.yml` y `.github/scripts/check-parity.sh` (§5).
 - [ ] Borrar los documentos y secciones que no apliquen a tu proyecto (§5, §7).
 - [ ] Borrar este archivo (`TEMPLATE-USAGE.md`).
 
@@ -45,7 +44,7 @@ historial:
 git checkout -b chore/adopt-doc-template
 
 # Descargar la plantilla sin su historial
-npx degit brayandiazc/project-starter-template-es .tpl
+npx degit juanpablocabezas/plantilla_proyectos .tpl
 
 # Traer la documentación y las plantillas de GitHub (copia selectiva)
 cp -R .tpl/docs .
@@ -142,10 +141,8 @@ grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.exampl
 - Secciones del `README.md` que no apliquen (p. ej. la tabla de Deployment).
 - Documentos de `docs/architecture/` que no correspondan (p. ej. `api.md` si no expones API).
 - Los workflows de ejemplo en `.github/workflows/` si no usas GitHub Actions. Los
-  workflows **activos** (`quality.yml`, `secret-scan.yml`) funcionan en cualquier stack —
-  consérvalos si usas GitHub Actions.
-- **Siempre** borra lo exclusivo del repo-plantilla: `.github/workflows/template-parity.yml`
-  y `.github/scripts/check-parity.sh`.
+  workflows **activos** (`quality.yml`, `secret-scan.yml`, `labeler.yml`) funcionan en
+  cualquier stack — consérvalos si usas GitHub Actions.
 
 ## 6. `architecture/X.md` vs `conventions/X.md`
 
@@ -196,25 +193,27 @@ mejoras (nuevos scripts, hooks o workflows) a tu proyecto:
   `.template-origin` en la raíz con el repo, el commit y la fecha:
 
   ```text
-  repo: https://github.com/brayandiazc/project-starter-template-es
+  repo: https://github.com/juanpablocabezas/plantilla_proyectos
   commit: <hash de `git rev-parse HEAD` al instanciar>
   fecha: YYYY-MM-DD
   ```
 
 - Cuando quieras sincronizar, descarga la plantilla actual sin su historial
-  (`npx degit brayandiazc/project-starter-template-es .tpl`), compara el tooling
+  (`npx degit juanpablocabezas/plantilla_proyectos .tpl`), compara el tooling
   (`.github/scripts/`, `.github/workflows/`, `.githooks/`) con el tuyo y aplica a mano
   lo que convenga — sin tocar tu documentación ya rellenada. Borra `.tpl` al terminar.
 - Sigue los releases/tags del repositorio de la plantilla para saber qué cambió.
 
 Esta plantilla es **deliberadamente sin IA**: se centra en documentación tangible y no incluye estructura ni archivos para flujos de trabajo con agentes.
 
-Si tu proyecto necesita tooling de IA/agentes (especificaciones, instrucciones para agentes, etc.), usa la **variante con IA** de esta plantilla, que parte de esta misma base y añade esa capa:
+Si tu proyecto necesita tooling de IA/agentes (especificaciones, instrucciones para agentes, etc.), existe una **variante con IA** en la familia original de la que deriva esta plantilla:
 
 - 🇪🇸 Español con IA: <https://github.com/brayandiazc/project-starter-template-es-ai>
 - 🇬🇧 Inglés con IA: <https://github.com/brayandiazc/project-starter-template-en-ai>
 
-### Otras variantes de esta familia
+### Origen y variantes hermanas
 
-- 🇪🇸 Español sin IA: este repositorio (`project-starter-template-es`).
+Esta plantilla deriva de la familia original de [brayandiazc](https://github.com/brayandiazc):
+
+- 🇪🇸 Español sin IA: este repositorio (`plantilla_proyectos`).
 - 🇬🇧 Inglés sin IA: <https://github.com/brayandiazc/project-starter-template-en>
