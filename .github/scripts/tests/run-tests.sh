@@ -133,6 +133,26 @@ printf 'Ver [TÉRMINO_1]\n' >"$TMP/tpl-wild-acento/README.md"
 commit_all "$TMP/tpl-wild-acento"
 (bash "$CHECK_PLACEHOLDERS" "$TMP/tpl-wild-acento" >/dev/null); check "plantilla: comodín acentuado cubre → pasa" 0 $?
 
+# Los .yml de .github/ son configuración que GitHub lee, no documentación: un
+# placeholder ahí deja el botón "Sponsor" apuntando a la nada o invalida el
+# selector de issues. Antes se saltaba `.github/` entero y no se veían.
+make_repo inst-github-yml
+printf '# Mi proyecto\n' >"$TMP/inst-github-yml/README.md"
+mkdir -p "$TMP/inst-github-yml/.github"
+printf 'github: [USUARIO_GITHUB]\n' >"$TMP/inst-github-yml/.github/FUNDING.yml"
+commit_all "$TMP/inst-github-yml"
+(bash "$CHECK_PLACEHOLDERS" "$TMP/inst-github-yml" >/dev/null); check "instancia: placeholder en .github/*.yml → falla" 1 $?
+
+# …pero los prefijos de título de las plantillas de issue ("[BUG] ") NO son
+# placeholders. Acotar el SKIP no debe reintroducir ese falso positivo.
+make_repo inst-issue-title
+printf '# Mi proyecto\n' >"$TMP/inst-issue-title/README.md"
+mkdir -p "$TMP/inst-issue-title/.github/ISSUE_TEMPLATE"
+printf -- '---\nname: Bug\ntitle: "[BUG] "\n---\n\nDescribe el bug.\n' \
+  >"$TMP/inst-issue-title/.github/ISSUE_TEMPLATE/bug_report.md"
+commit_all "$TMP/inst-issue-title"
+(bash "$CHECK_PLACEHOLDERS" "$TMP/inst-issue-title" >/dev/null); check "instancia: título [BUG] no cuenta como placeholder" 0 $?
+
 # LICENSE no tiene extensión: hay que escanearlo explícitamente o su línea de
 # copyright queda sin rellenar con el CI en verde.
 make_repo inst-license

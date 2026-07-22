@@ -1,8 +1,17 @@
+# Configuración del selector de plantillas de issue.
+# Documentación:
+# https://docs.github.com/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+
+# Obliga a elegir una plantilla en vez de abrir un issue en blanco.
 blank_issues_enabled: false
-contact_links:
-  - name: Documentación del Proyecto
-    url: "[URL_REPOSITORIO]/wiki"
-    about: Consulta la documentación completa del proyecto
-  - name: Discusiones de la Comunidad
-    url: "[URL_REPOSITORIO]/discussions"
-    about: Únete a las discusiones para hacer preguntas generales
+# Enlaces extra del selector. Vienen comentados a propósito: GitHub valida este
+# archivo y una URL inválida puede hacer que lo descarte entero — y con él la
+# línea de arriba. Descomenta y pon URLs reales, o déjalo así.
+#
+# contact_links:
+#   - name: Documentación del Proyecto
+#     url: https://github.com/tu-usuario/tu-repo/wiki
+#     about: Consulta la documentación completa del proyecto
+#   - name: Discusiones de la Comunidad
+#     url: https://github.com/tu-usuario/tu-repo/discussions
+#     about: Únete a las discusiones para hacer preguntas generales

@@ -101,12 +101,13 @@ rm -rf .tpl
 Todos los placeholders usan el formato `[CORCHETES_EN_MAYÚSCULAS]`. Encuéntralos con:
 
 ```bash
-grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.example' --include='LICENSE' .
+grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='*.yml' --include='*.yaml' --include='.env.example' --include='LICENSE' .
 ```
 
-> No olvides el `LICENSE`: su línea de copyright (`[AÑO]`, `[AUTOR]`) es la única
-> con consecuencias legales y es fácil pasarla por alto porque el archivo no
-> tiene extensión.
+> Dos sitios fáciles de pasar por alto, ambos cubiertos por el comando de arriba:
+> el `LICENSE` — su línea de copyright (`[AÑO]`, `[AUTOR]`) es el único placeholder
+> con consecuencias legales y el archivo no tiene extensión — y los `.yml` de
+> `.github/`, que GitHub lee de verdad y no son solo documentación.
 
 ### Catálogo de placeholders
 
@@ -133,7 +134,7 @@ grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.exampl
 | `[FRAMEWORK_*]`, `[ORM]`, `[LINTER]`, `[FORMATEADOR]`                                                                  | Piezas del stack por rol                                |
 | `[TECNOLOGÍA]`, `[LIBRERÍA]`, `[LIBRERÍA_*]`, `[SOLUCIÓN]`, `[SOLUCIÓN_*]`, `[ORQUESTACIÓN]`                           | Más piezas del stack (estado, validación, estilos)      |
 | `[MÓDULO_*]`, `[DECISIÓN_*]`, `[TÉRMINO_*]`                                                                            | Elementos numerados de los esqueletos de documentos     |
-| `[CACHE]`, `[COLA]`, `[CONTENEDORES]`, `[CI_CD]`, `[MONITOREO]`, `[TTL]`                                               | Infraestructura y operaciones                           |
+| `[CACHE]`, `[COLA]`, `[CONTENEDORES]`, `[CI_CD]`, `[MONITOREO]`, `[TTL]`, `[IMAGEN_BASE_DE_DATOS]`                     | Infraestructura y operaciones                           |
 | `[RUTA_*]`                                                                                                             | Rutas de carpetas/archivos del proyecto                 |
 | `[LAYOUT_*]`, `[LOCALE_*]`, `[AA/AAA]`                                                                                 | UI, i18n y nivel de accesibilidad objetivo              |
 | `[ENTIDAD_*]`, `[COMPONENTE_*]`, `[SERVICIO_*]`, `[ROL_*]`                                                             | Modelo de dominio y arquitectura                        |
