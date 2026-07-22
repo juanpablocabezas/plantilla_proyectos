@@ -25,7 +25,11 @@ while IFS= read -r f; do
     # Quitar el fragmento #ancla si lo hay.
     path="${target%%#*}"
     [ -z "$path" ] && continue
-    if [ ! -e "$dir/$path" ] && [ ! -e "$path" ]; then
+    # Los enlaces relativos se resuelven SIEMPRE desde el directorio del archivo
+    # que los contiene, igual que hace GitHub al renderizar. Un fallback a la
+    # raíz del repo dejaría pasar rutas mal escritas que casualmente existen
+    # ahí (p. ej. `docs/README.md` enlazado desde dentro de `docs/`).
+    if [ ! -e "$dir/$path" ]; then
       echo "❌ $f: enlace roto → $target"
       broken=1
     fi
