@@ -62,8 +62,12 @@ rm -rf .tpl
 Todos los placeholders usan el formato `[CORCHETES_EN_MAYÚSCULAS]`. Encuéntralos con:
 
 ```bash
-grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.example' .
+grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.example' --include='LICENSE' .
 ```
+
+> No olvides el `LICENSE`: su línea de copyright (`[AÑO]`, `[AUTOR]`) es la única
+> con consecuencias legales y es fácil pasarla por alto porque el archivo no
+> tiene extensión.
 
 ### Catálogo de placeholders
 
@@ -88,6 +92,8 @@ grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.exampl
 | `[SERVICIO/API]`, `[LINK_*]`, `[OTROS_*]`                                                                              | Recursos específicos de tu proyecto                     |
 | `[HERRAMIENTA]`, `[HERRAMIENTA_*]`, `[OTRA_HERRAMIENTA]`                                                               | Herramientas del stack (build, test, e2e, migraciones…) |
 | `[FRAMEWORK_*]`, `[ORM]`, `[LINTER]`, `[FORMATEADOR]`                                                                  | Piezas del stack por rol                                |
+| `[TECNOLOGÍA]`, `[LIBRERÍA]`, `[LIBRERÍA_*]`, `[SOLUCIÓN]`, `[SOLUCIÓN_*]`, `[ORQUESTACIÓN]`                           | Más piezas del stack (estado, validación, estilos)      |
+| `[MÓDULO_*]`, `[DECISIÓN_*]`, `[TÉRMINO_*]`                                                                            | Elementos numerados de los esqueletos de documentos     |
 | `[CACHE]`, `[COLA]`, `[CONTENEDORES]`, `[CI_CD]`, `[MONITOREO]`, `[TTL]`                                               | Infraestructura y operaciones                           |
 | `[RUTA_*]`                                                                                                             | Rutas de carpetas/archivos del proyecto                 |
 | `[LAYOUT_*]`, `[LOCALE_*]`, `[AA/AAA]`                                                                                 | UI, i18n y nivel de accesibilidad objetivo              |
@@ -95,6 +101,7 @@ grep -rno '\[[A-ZÁÉÍÓÚÑ0-9_/]\+\]' --include='*.md' --include='.env.exampl
 | `[SEGMENTO_*]`, `[PLAN_*]`, `[PRECIO]`, `[PORCENTAJE]`                                                                 | Modelo de negocio                                       |
 | `[ELEGIDA]`, `[DESCARTADA]`, `[ALTERNATIVA]`                                                                           | Comparativas en decisiones (stack, diseño)              |
 | `[TIPO]`, `[OTRO]`, `[EJEMPLO]`, `[COMANDO]`, `[NOMBRES]`, `[PROVEEDOR]`, `[RECURSO]`, `[RIESGO]`, `[OTRAS_VARIABLES]` | Descriptivos locales de cada documento                  |
+| `[CÓDIGO]`, `[MENSAJE_DE_ERROR_COMÚN]`, `[LONGITUD_LÍNEA]`, `[DEFINIR_POLÍTICA_DE_SOPORTE]`                            | Más descriptivos locales                                |
 
 > Mantén este catálogo actualizado: cualquier `[PLACEHOLDER]` nuevo que introduzcas debería
 > aparecer aquí — el CI lo verifica con `.github/scripts/check-placeholders.sh`.
@@ -203,6 +210,8 @@ mejoras (nuevos scripts, hooks o workflows) a tu proyecto:
   (`.github/scripts/`, `.github/workflows/`, `.githooks/`) con el tuyo y aplica a mano
   lo que convenga — sin tocar tu documentación ya rellenada. Borra `.tpl` al terminar.
 - Sigue los releases/tags del repositorio de la plantilla para saber qué cambió.
+
+## 9. Variantes de la plantilla
 
 Esta plantilla es **deliberadamente sin IA**: se centra en documentación tangible y no incluye estructura ni archivos para flujos de trabajo con agentes.
 
