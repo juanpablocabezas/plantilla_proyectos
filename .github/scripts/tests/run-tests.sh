@@ -112,6 +112,35 @@ printf '# Mi proyecto\nVer [MIT](LICENSE).\n' >"$TMP/inst-ok/README.md"
 commit_all "$TMP/inst-ok"
 (bash "$CHECK_PLACEHOLDERS" "$TMP/inst-ok" >/dev/null); check "instancia: limpio → pasa" 0 $?
 
+# Placeholders con vocales acentuadas: el extractor debe verlos igual que a los
+# ASCII. Sin `-Mutf8` en el perl, la clase [A-ZÁÉÍÓÚÑ…] no coincide nunca y el
+# chequeo devuelve un falso ✅ — regresión que estas dos pruebas cubren.
+make_repo tpl-acentos
+printf '| `[NOMBRE_DEL_PROYECTO]` | nombre |\n' >"$TMP/tpl-acentos/TEMPLATE-USAGE.md"
+printf '# [SOLUCIÓN]\n' >"$TMP/tpl-acentos/README.md"
+commit_all "$TMP/tpl-acentos"
+(bash "$CHECK_PLACEHOLDERS" "$TMP/tpl-acentos" >/dev/null); check "plantilla: acentuado sin catalogar → falla" 1 $?
+
+make_repo inst-acentos
+printf '# Mi proyecto\nFalta [TÉRMINO_1]\n' >"$TMP/inst-acentos/README.md"
+commit_all "$TMP/inst-acentos"
+(bash "$CHECK_PLACEHOLDERS" "$TMP/inst-acentos" >/dev/null); check "instancia: acentuado pendiente → falla" 1 $?
+
+# El comodín del catálogo también debe cubrir prefijos acentuados.
+make_repo tpl-wild-acento
+printf '| `[TÉRMINO_*]` | términos |\n' >"$TMP/tpl-wild-acento/TEMPLATE-USAGE.md"
+printf 'Ver [TÉRMINO_1]\n' >"$TMP/tpl-wild-acento/README.md"
+commit_all "$TMP/tpl-wild-acento"
+(bash "$CHECK_PLACEHOLDERS" "$TMP/tpl-wild-acento" >/dev/null); check "plantilla: comodín acentuado cubre → pasa" 0 $?
+
+# LICENSE no tiene extensión: hay que escanearlo explícitamente o su línea de
+# copyright queda sin rellenar con el CI en verde.
+make_repo inst-license
+printf '# Mi proyecto\n' >"$TMP/inst-license/README.md"
+printf 'MIT License\n\nCopyright (c) [AÑO] [AUTOR]\n' >"$TMP/inst-license/LICENSE"
+commit_all "$TMP/inst-license"
+(bash "$CHECK_PLACEHOLDERS" "$TMP/inst-license" >/dev/null); check "instancia: LICENSE sin rellenar → falla" 1 $?
+
 # ── check-links.sh ────────────────────────────────────────────────────────────
 echo "check-links.sh:"
 make_repo links-ok
@@ -124,6 +153,31 @@ make_repo links-bad
 printf 'Ver [docs](docs/no-existe.md).\n' >"$TMP/links-bad/README.md"
 commit_all "$TMP/links-bad"
 (bash "$CHECK_LINKS" "$TMP/links-bad" >/dev/null); check "enlace roto → falla" 1 $?
+
+# Los enlaces se resuelven desde el directorio del archivo, como hace GitHub.
+# `docs/guia.md` escrito DENTRO de docs/ apunta a docs/docs/guia.md → roto,
+# aunque la ruta exista desde la raíz del repo.
+make_repo links-raiz
+mkdir -p "$TMP/links-raiz/docs"
+printf 'Ver [guía](docs/guia.md).\n' >"$TMP/links-raiz/docs/indice.md"
+printf 'hola\n' >"$TMP/links-raiz/docs/guia.md"
+commit_all "$TMP/links-raiz"
+(bash "$CHECK_LINKS" "$TMP/links-raiz" >/dev/null); check "enlace válido solo desde la raíz → falla" 1 $?
+
+# ── Invariante de instanciación ───────────────────────────────────────────────
+# TEMPLATE-USAGE.md se borra al instanciar la plantilla (lo pide su propio
+# checklist). Si un documento que sobrevive lo enlaza, check-links.sh falla en el
+# primer CI del proyecto instanciado — un fallo heredado por cada usuario.
+# Mencionarlo en texto plano está bien; enlazarlo no.
+echo "instanciación:"
+enlaces_a_usage="$(
+  cd "$REPO_ROOT" && git ls-files '*.md' \
+    | grep -v '^TEMPLATE-USAGE\.md$' \
+    | xargs -r grep -l ']([^)]*TEMPLATE-USAGE\.md)' 2>/dev/null || true
+)"
+[ -z "$enlaces_a_usage" ]
+check "ningún doc que sobrevive enlaza a TEMPLATE-USAGE.md" 0 $?
+[ -n "$enlaces_a_usage" ] && printf '     ↳ %s\n' $enlaces_a_usage
 
 # ── Resumen ───────────────────────────────────────────────────────────────────
 echo ""

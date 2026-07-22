@@ -42,5 +42,7 @@ No se incluyen por defecto; créalas con `_template.md` si tu proyecto las neces
 - **Escritorio**: empaquetado e instaladores por SO, code signing y notarización,
   auto-update, telemetría / reporte de crashes.
 
-> Ver [`TEMPLATE-USAGE.md`](../../TEMPLATE-USAGE.md) § "Adaptar por tipo de proyecto"
-> para qué borrar y qué reenfocar según sea web, móvil o escritorio.
+> Si aún no instanciaste la plantilla, `TEMPLATE-USAGE.md` (en la raíz) detalla en
+> su § "Adaptar por tipo de proyecto" qué borrar y qué reenfocar según sea web,
+> móvil o escritorio. Se menciona sin enlazar a propósito: ese archivo se borra al
+> instanciar y un enlace roto haría fallar el CI de tu proyecto.

@@ -30,18 +30,26 @@ META='^(PLACEHOLDER|PLACEHOLDERS|CORCHETES_EN_MAYÚSCULAS)$'
 
 # Extrae placeholders [MAYÚSCULAS] de un archivo, ignorando los enlaces
 # markdown `[TEXTO](destino)` gracias al lookahead negativo.
+#
+# `-Mutf8` es imprescindible: sin él, las vocales acentuadas de la clase de
+# caracteres se interpretan como bytes sueltos y no coinciden nunca con la
+# entrada decodificada por `-CSD` — placeholders como [SOLUCIÓN] o [TÉRMINO_1]
+# quedarían invisibles y el chequeo daría un falso ✅.
 extract() {
-  perl -CSD -ne 'while (/\[([A-ZÁÉÍÓÚÑ0-9_\/]{2,})\](?!\()/g) { print "$ARGV:$.: [$1]\n" }' "$1"
+  perl -CSD -Mutf8 -ne 'while (/\[([A-ZÁÉÍÓÚÑ0-9_\/]{2,})\](?!\()/g) { print "$ARGV:$.: [$1]\n" }' "$1"
 }
 
+# Archivos con placeholders. Además de los `*.md` y el contrato de entorno,
+# se incluye LICENSE: es el único placeholder con consecuencias legales
+# ([AÑO], [AUTOR]) y no tiene extensión, así que ningún glob lo alcanzaba.
 files() {
-  git ls-files '*.md' '.env.example' | grep -Ev "$SKIP" || true
+  git ls-files '*.md' '.env.example' 'LICENSE' | grep -Ev "$SKIP" || true
 }
 
 if [ -f "$CATALOG" ]; then
   # ── Modo PLANTILLA: consistencia del catálogo ──────────────────────────────
   # Prefijos comodín documentados en el catálogo, p. ej. `[COMANDO_*]` → COMANDO_.
-  wildcards="$(perl -CSD -ne 'while (/\[([A-ZÁÉÍÓÚÑ0-9_\/]+_)\*\]/g) { print "$1\n" }' "$CATALOG" | sort -u)"
+  wildcards="$(perl -CSD -Mutf8 -ne 'while (/\[([A-ZÁÉÍÓÚÑ0-9_\/]+_)\*\]/g) { print "$1\n" }' "$CATALOG" | sort -u)"
 
   missing=0
   placeholders="$(
